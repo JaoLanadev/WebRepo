@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>João Vitor Nascimento - Currículo Tech</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&amp;family=Exo+2:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- AOS Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #d100ff;
+            --neon-green: #00ff9d;
+            --neon-yellow: #ffed00;
+            --dark-bg: #0a0a16;
+            --darker-bg: #050510;
+            --card-bg: #121228;
+            --text-light: #ffffff;
+            --text-muted: #a0a0c0;
+        }
+       
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 70%, rgba(209, 0, 255, 0.05) 0%, transparent 20%),
+                linear-gradient(to bottom, var(--darker-bg), var(--dark-bg));
+            background-attachment: fixed;
+        }
+       
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+       
+        /* Tela de abertura */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--darker-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 1.5s ease-out;
+        }
+       
+        .splash-content {
+            text-align: center;
+            position: relative;
+        }
+       
+        .splash-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: transparent;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+       
+        .splash-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+       
+
+       
+        .enter-btn {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+       
+        .enter-btn:hover {
+            background-color: var(--neon-green);
+            color: var(--darker-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.6);
+        }
+       
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+       
+        .enter-btn:hover::before {
+            left: 100%;
+        }
+       
+        /* Navegação */
+        .navbar {
+            background-color: rgba(10, 10, 22, 0.95) !important;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        }
+       
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--neon-blue) !important;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+       
+        .nav-link {
+            color: var(--text-light) !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+       
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            transition: width 0.3s ease;
+        }
+       
+        .nav-link:hover::after {
+            width: 100%;
+        }
+       
+        .nav-link:hover {
+            color: var(--neon-blue) !important;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+       
+        /* Seções gerais */
+        section {
+            padding: 100px 0;
+        }
+       
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+       
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+       
+        /* Hero Section */
+        #hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(209, 0, 255, 0.1) 0%, transparent 30%);
+            z-index: -1;
+        }
+       
+        .hero-content {
+            text-align: center;
+            position: relative;
+        }
+       
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            animation: title-glow 3s infinite alternate;
+        }
+       
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+       
+        .hero-info {
+            background: rgba(18, 18, 40, 0.7);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+       
+        /* Cards de experiência */
+        .exp-card {
+            background: linear-gradient(145deg, var(--card-bg), #0d0d1f);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            height: 100%;
+            border-left: 4px solid var(--neon-blue);
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+       
+        .exp-card:hover::before {
+            transform: translateX(100%);
+        }
+       
+        .exp-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 243, 255, 0.2);
+            border-left: 4px solid var(--neon-green);
+        }
+       
+        .exp-company {
+            color: var(--neon-blue);
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+       
+        .exp-period {
+            color: var(--neon-purple);
+            font-style: italic;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 0.9rem;
+        }
+       
+        /* Cards de conquistas */
+        .achievement-card {
+            background: linear-gradient(145deg, var(--card-bg), #0d0d1f);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            height: 100%;
+            text-align: center;
+            border-top: 3px solid var(--neon-purple);
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(209, 0, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+       
+        .achievement-card:hover::before {
+            transform: translateX(100%);
+        }
+       
+        .achievement-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(209, 0, 255, 0.2);
+            border-top: 3px solid var(--neon-blue);
+        }
+       
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+       
+        /* Yellow Belt Special Card */
+        .yellow-belt-card {
+            border-top: 3px solid var(--neon-yellow);
+            position: relative;
+            overflow: hidden;
+            animation: yellow-pulse 2s infinite alternate;
+        }
+       
+        .yellow-belt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 237, 0, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+       
+        .yellow-belt-card:hover::before {
+            transform: translateX(100%);
+        }
+       
+        .yellow-belt-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 237, 0, 0.4);
+        }
+       
+        .yellow-belt-icon {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 15px rgba(255, 237, 0, 0.5);
+        }
+       
+        /* Progress bars */
+        .progress {
+            background-color: #1a1a35;
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+       
+        .progress-bar {
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+       
+        /* Footer */
+        footer {
+            background-color: #050510;
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+        }
+       
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            background: linear-gradient(145deg, #121228, #0d0d1f);
+            color: var(--neon-blue);
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+       
+        .social-links a:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            color: var(--darker-bg);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+       
+        /* Animações personalizadas */
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(0, 243, 255, 0.8), 0 0 30px rgba(0, 243, 255, 0.6);
+            }
+        }
+       
+        @keyframes title-glow {
+            0% {
+                text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(0, 243, 255, 0.5), 0 0 30px rgba(0, 243, 255, 0.4);
+            }
+        }
+       
+        @keyframes yellow-pulse {
+            0% {
+                box-shadow: 0 0 10px rgba(255, 237, 0, 0.2);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(255, 237, 0, 0.4);
+            }
+        }
+       
+        @keyframes glitch-effect {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-5px, 5px);
+            }
+            40% {
+                transform: translate(-5px, -5px);
+            }
+            60% {
+                transform: translate(5px, 5px);
+            }
+            80% {
+                transform: translate(5px, -5px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+       
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+       
+        /* Efeito de partículas */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+       
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+           
+            .splash-title {
+                font-size: 2.5rem;
+            }
+           
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Tela de abertura -->
+<div id="splash-screen">
+<div class="splash-content">
+<h1 class="splash-title" data-text="Bem-vindo">Bem-vindo</h1>
+<p class="splash-subtitle">Explore meu currículo e jornada profissional</p>
+<a class="enter-btn" href="#" id="enter-btn">Acessar Currículo</a>
+</div>
+</div>
+<!-- Efeito de partículas -->
+<div id="particles-js"></div>
+<!-- Navegação -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">JVN</a>
+<button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+<a class="nav-link" href="#hero">Início</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#educacao">Educação</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#experiencia">Experiência</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#conquistas">Certificações</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#idiomas">Idiomas</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#contato">Contato</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section id="hero">
+    <div class="container">
+    <div class="row justify-content-center">
+    <div class="col-lg-8 hero-content" data-aos="fade-up">
+    <h1 class="hero-title">João Vitor Nascimento</h1>
+    <p class="hero-subtitle">Analista de Serviços ao Cliente Jr | Web Dev. & Process Automation</p>
+    
+    <p>Sou apaixonado por tecnologia e por criar soluções inovadoras. Tenho facilidade para aprender, me adaptar e transformar desafios em resultados práticos. Busco constantemente aprimorar minhas habilidades técnicas e meu crescimento pessoal, sempre aberto a ideias que agreguem valor ao meu trabalho e às pessoas ao meu redor.</p>
+    <p>Além do âmbito profissional, meus interesses incluem gastronomia, culturas, séries, música e o convívio com meus gatos. Sou especialmente fascinado por psicologia e neurociência, temas que estudo por prazer e que complementam minha visão sobre aprendizado contínuo e desenvolvimento humano.</p> </div>
+    </div>
+    </div>
+    </section>
+<!-- Educação -->
+<section id="educacao">
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Formação Acadêmica</h2>
+<div class="row"><div class="col-md-6 mb-4"><div class="exp-card" data-aos="fade-up" data-aos-delay="100">
+<h3 class="exp-company">Universidade Paulista (Unip)</h3>
+<span class="exp-period">1/2023 - 12/2024</span>
+<p><strong>Curso:</strong> Gestão da tecnologia de informação</p>
+<p><strong>Grau:</strong> Tecnólogo (Completo)</p>
+</div></div>
+<div class="col-md-6 mb-4"><div class="exp-card" data-aos="fade-up" data-aos-delay="100"><h3 class="exp-company">FIAP (Faculdade de Informática e Administração Paulista)</h3><span class="exp-period">1/2025 - Atual</span><p>Curso: Desenvolvimento Fullstack</p><p>Grau: Pós-graduação (Em andamento)</p></div></div></div>
+</div>
+</section>
+<!-- Experiência Profissional -->
+<section id="experiencia">
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Experiência Profissional</h2>
+<div class="row">
+<div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+<div class="exp-card">
+<h3 class="exp-company">Vivo Telefônica</h3>
+<span class="exp-period">7/2025 - Atual</span>
+<p><strong>Cargo:</strong> Analista de Serviços ao Cliente Jr</p>
+<p><strong>Principais atividades:</strong> Experiência com desenvolvimento e suporte de sistemas internos na Vivo, com foco em automação de processos, visualização de dados e aprimoramento da experiência do usuário. Utilização de tecnologias como HTML, CSS, JavaScript, Firebase e banco de dados para criação de soluções eficientes e funcionais para as equipes internas e externas.</p>
+</div>
+</div>
+<div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+<div class="exp-card">
+<h3 class="exp-company">Tel Telecomunicações</h3>
+<span class="exp-period">12/2024 - 6/2025</span>
+<p><strong>Cargo:</strong> Analista de Suporte B2B Treinee</p>
+<p><strong>Principais atividades:</strong> Implementação de HTML para criação de carimbos automáticos, com uso complementar de JavaScript e CSS, suporte B2B, atualização de sistemas críticos, escalonamento proativo, reporte ágil de casos, análise de dados, identificação de padrões, resolução técnica de demandas, continuidade de serviços e otimização de processos.</p>
+</div>
+</div>
+<div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+<div class="exp-card">
+<h3 class="exp-company">Vivo Telefônica</h3>
+<span class="exp-period">10/2023 - 12/2024</span>
+<p><strong>Cargo:</strong> Estagiário</p>
+<p><strong>Principais atividades:</strong> Desenvolvimento de dashboards no Power BI, criação de medidas DAX, integração e tratamento de dados (Excel, SharePoint, SQL, Python) e otimização de modelos. Implementação de KPIs, automação de processos com Power Automate e Python, além de análises estratégicas para tomada de decisão.</p>
+</div>
+</div>
+<div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+<div class="exp-card">
+<h3 class="exp-company">MRV&amp;Co</h3>
+<span class="exp-period">7/2023 - 9/2023</span>
+<p><strong>Cargo:</strong> Aprendiz administrativo</p>
+<p><strong>Principais atividades:</strong> Organização e gestão de documentos, controle de inventário interdepartamental, apoio à logística, coordenação de demandas de marketing, suporte em eventos e campanhas, além do controle e conferência de notas fiscais, garantindo conformidade e eficiência operacional.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Conquistas -->
+<section id="conquistas">
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Certificações e Cursos</h2>
+<div class="row">
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+<div class="achievement-card yellow-belt-card">
+<i class="fas fa-award achievement-icon yellow-belt-icon"></i>
+<h4>Yellow Belt - Lean6Sigma</h4>
+<p><strong>Certificação Internacional</strong></p>
+<p>Mapeamento de processos, eliminação de desperdícios, automação de fluxos, análise de gargalos e contribuição para melhoria contínua.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+<div class="achievement-card">
+<i class="fas fa-database achievement-icon"></i>
+<h4>Formação BigQuery</h4>
+<p>Alura</p>
+<p>Configuração e consultas no BigQuery, manipulação avançada de dados, uso de UDFs, análises complexas e aplicação prática.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+<div class="achievement-card">
+<i class="fas fa-chart-bar achievement-icon"></i>
+<h4>Técnicas Avançadas de Power BI</h4>
+<p>LinkedIn Learning</p>
+<p>Importação e tratamento de dados, modelagem e cálculos no DAX, criação de visuais, publicação no Power BI Serviço.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+<div class="achievement-card">
+<i class="fas fa-analytics achievement-icon"></i>
+<h4>Google Analytics</h4>
+<p>Alura</p>
+<p>Configuração de contas, análise de métricas e relatórios, criação de eventos personalizados, definição de públicos-alvo.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+<div class="achievement-card">
+<i class="fas fa-code achievement-icon"></i>
+<h4>Formação HTML e CSS</h4>
+<p>LinkedIn Learning</p>
+<p>Configuração do ambiente de desenvolvimento, estrutura e sintaxe do HTML, formatação de conteúdo com elementos semânticos.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+<div class="achievement-card">
+<i class="fas fa-python achievement-icon"></i>
+<h4>Análise de dados com Python</h4>
+<p>Alura</p>
+<p>Manipulação e visualização de dados, aplicação prática em Python, análise de dados moderados e extração de insights.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Idiomas -->
+<section id="idiomas" style="margin-bottom: 3rem;">
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Idiomas</h2>
+<div class="row justify-content-center"><div class="col-md-6"><div class="exp-card" data-aos="fade-up" data-aos-delay="100"><h3>Inglês</h3><p>Nível: Avançado</p><div class="progress"><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="progress-bar" role="progressbar" style="width: 85%"></div></div></div></div><div class="col-md-6"><div class="exp-card" data-aos="fade-up" data-aos-delay="200"><h3>Espanhol</h3><p>Nível: Iniciante</p><div class="progress"><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="10" class="progress-bar" role="progressbar" style="width: 40%"></div></div></div></div></div>
+</div>
+</section>
+<!-- Contato -->
+<section id="contato">
+<div class="container">
+<h2 class="section-title" data-aos="fade-up">Contato</h2>
+<div class="row justify-content-center">
+<div class="col-lg-8 text-center" data-aos="fade-up" data-aos-delay="100">
+<p>Estou sempre aberto a novas oportunidades e conexões profissionais.</p>
+<p>Entre em contato comigo através dos canais abaixo:</p>
+<p><i class="fas fa-phone"></i> +55 (19) 99139-7258</p>
+<p><i class="fas fa-envelope"></i> j.nascimento.vl@gmail.com</p>
+<div class="social-links mt-4">
+<a href="https://www.linkedin.com/in/joão-vitor-nascimento-070666185" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+<a href="https://www.instagram.com/jao_nas_?igsh=Y200YjkyNzlxeHI4"><i class="fab fa-instagram"></i></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-md-12 text-center">
+<p>© 2023 João Vitor Nascimento. Todos os direitos reservados. | Campinas/SP - CEP: 13020-061</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Inicializar partículas
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: {
+                        value: 80,
+                        density: {
+                            enable: true,
+                            value_area: 800
+                        }
+                    },
+                    color: {
+                        value: "#00f3ff"
+                    },
+                    shape: {
+                        type: "circle",
+                        stroke: {
+                            width: 0,
+                            color: "#000000"
+                        }
+                    },
+                    opacity: {
+                        value: 0.5,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 1,
+                            opacity_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    size: {
+                        value: 3,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 2,
+                            size_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#00f3ff",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: {
+                            enable: false,
+                            rotateX: 600,
+                            rotateY: 1200
+                        }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: "grab"
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: "push"
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: {
+                            distance: 140,
+                            line_linked: {
+                                opacity: 1
+                            }
+                        },
+                        push: {
+                            particles_nb: 4
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+        });
+
+        // Tela de abertura
+        document.getElementById('enter-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const splashScreen = document.getElementById('splash-screen');
+            splashScreen.style.opacity = '0';
+           
+            setTimeout(function() {
+                splashScreen.style.display = 'none';
+                window.scrollTo(0, 0);
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html> 
